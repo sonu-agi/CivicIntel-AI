@@ -7,7 +7,7 @@ A multimodal civic intelligence platform combining a **FastAPI** backend, a **Ne
 - **`backend/` (Python + FastAPI + Firebase Firestore)**
   - REST endpoints (`/api/complaints`, `/api/ai/analyze-image`, `/api/health`) in `backend/main.py`.
   - **`ai_engine/nlp/bmc_model.py`**: scikit-learn `RandomForestClassifier` trained on municipal complaint records to predict citizen satisfaction (`bmc_satisfaction_model.pkl`).
-  - **`ai_engine/cv/vision_model.py`**: Grievance image classification & department routing pipeline (currently implemented as a lightweight color-heuristic + bounding-box prototype ready to be swapped with trained YOLO weights).
+  - **`ai_engine/cv/vision_model.py`**: OpenCV HSV + Sobel spatial feature extractor and `RandomForestClassifier` trainer (`python ai_engine/cv/vision_model.py`) over the local Pothole & Garbage dataset, with deterministic CV fallback when `civic_vision_model.pkl` is absent.
 - **`frontend-dashboard/` (Next.js 16 + TypeScript + Tailwind CSS)**
   - Administrative analytics, reports, and interactive geospatial hotspot mapping built with **Recharts** and **Leaflet (`react-leaflet`)**.
 - **`mobile-citizen/` (React Native + Expo)**

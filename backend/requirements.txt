@@ -6,5 +6,9 @@ python-multipart
 firebase-admin
 pandas
 scikit-learn
+joblib
+numpy
+opencv-python-headless
+pillow
 python-dotenv
 supabase
