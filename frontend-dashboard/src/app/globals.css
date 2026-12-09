@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0f1115;
-  --color-surface: #1e2128;
-  --color-surface-hover: #2a2e37;
-  --color-primary: #3b82f6;
-  --color-primary-hover: #2563eb;
-  --color-accent: #8b5cf6;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  --color-primary: #0ea5e9;
+  --color-primary-hover: #0284c7;
+  --color-accent: #f97316;
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-danger: #ef4444;
-  --color-text-main: #f3f4f6;
-  --color-text-muted: #9ca3af;
+  --color-text-main: #334155;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
 }
 
 @layer base {
   body {
-    @apply bg-[var(--color-background)] text-[var(--color-text-main)] antialiased selection:bg-primary/30;
+    @apply bg-[var(--color-background)] text-[var(--color-text-main)] antialiased selection:bg-primary/20;
   }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-surface/50 backdrop-blur-xl border border-white/5;
+    @apply bg-surface border border-[var(--color-border)];
   }
   .glass-card {
-    @apply bg-surface/80 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+    @apply bg-surface border border-[var(--color-border)] rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300;
   }
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
